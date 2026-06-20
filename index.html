@@ -21,6 +21,12 @@
   --habito-light: #e8eff7;
   --accent: #e8c547;
   --done: #c8d5c0;
+  --stack-done: #2d5a3d;
+  --stack-done-light: #e8f3ec;
+  --stack-wip: #1a3a5c;
+  --stack-wip-light: #e8eff7;
+  --stack-todo: #8c8880;
+  --stack-todo-light: #f0ede8;
 }
  
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -69,7 +75,6 @@ body {
   line-height: 1.5;
 }
  
-/* Progress bar */
 .day-progress {
   display: flex;
   align-items: center;
@@ -100,17 +105,18 @@ body {
 /* Tabs */
 .tabs {
   display: flex;
-  gap: 0;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   overflow-x: auto;
   padding: 0 16px;
+  scrollbar-width: none;
 }
+.tabs::-webkit-scrollbar { display: none; }
  
 .tab {
-  padding: 12px 18px;
+  padding: 12px 16px;
   font-family: 'Syne', sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -121,6 +127,7 @@ body {
   border-bottom: 2.5px solid transparent;
   white-space: nowrap;
   transition: all 0.2s;
+  flex-shrink: 0;
 }
  
 .tab.active {
@@ -129,11 +136,8 @@ body {
 }
  
 /* Main content */
-.content {
-  padding: 16px;
-}
+.content { padding: 16px; }
  
-/* Section label */
 .section-label {
   font-family: 'Syne', sans-serif;
   font-size: 0.65rem;
@@ -209,10 +213,7 @@ body {
   flex-wrap: wrap;
 }
  
-.task-time {
-  font-size: 0.72rem;
-  color: var(--muted);
-}
+.task-time { font-size: 0.72rem; color: var(--muted); }
  
 .task-tag {
   font-size: 0.62rem;
@@ -229,8 +230,7 @@ body {
 .tag-personal { background: #f0e8f7; color: #5c1a7a; }
  
 .task-priority {
-  width: 6px;
-  height: 6px;
+  width: 6px; height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
   margin-top: 7px;
@@ -239,69 +239,7 @@ body {
 .p-media { background: var(--accent); }
 .p-baja { background: var(--done); }
  
-/* Add task */
-.add-area {
-  margin-top: 20px;
-  background: var(--card);
-  border: 1.5px dashed var(--border);
-  border-radius: 12px;
-  padding: 14px;
-}
- 
-.add-row {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
-}
- 
-.add-input {
-  flex: 1;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  padding: 9px 12px;
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 0.88rem;
-  color: var(--ink);
-  outline: none;
-}
- 
-.add-input:focus { border-color: var(--ink); }
- 
-.add-selects {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
- 
-.add-select {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  padding: 7px 10px;
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 0.8rem;
-  color: var(--ink);
-  outline: none;
-  cursor: pointer;
-}
- 
-.add-btn {
-  background: var(--ink);
-  color: var(--bg);
-  border: none;
-  border-radius: 8px;
-  padding: 9px 18px;
-  font-family: 'Syne', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  white-space: nowrap;
-}
- 
-/* Projects tab */
+/* Projects */
 .project-card {
   background: var(--card);
   border: 1.5px solid var(--border);
@@ -323,11 +261,7 @@ body {
   font-weight: 700;
 }
  
-.project-client {
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
+.project-client { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
  
 .project-status {
   font-size: 0.65rem;
@@ -341,10 +275,6 @@ body {
 .status-activo { background: var(--fijo-light); color: var(--fijo); }
 .status-pendiente { background: var(--freelance-light); color: var(--freelance); }
 .status-pausado { background: var(--surface); color: var(--muted); }
- 
-.project-progress {
-  margin-bottom: 8px;
-}
  
 .proj-prog-bar {
   height: 5px;
@@ -393,7 +323,6 @@ body {
   border-color: var(--ink);
 }
  
-/* Add project form */
 .proj-form {
   background: var(--card);
   border: 1.5px dashed var(--border);
@@ -405,9 +334,7 @@ body {
  
 .proj-form.open { display: block; }
  
-.form-field {
-  margin-bottom: 10px;
-}
+.form-field { margin-bottom: 10px; }
  
 .form-label {
   font-size: 0.7rem;
@@ -434,7 +361,253 @@ body {
 .form-row { display: flex; gap: 8px; }
 .form-row .form-field { flex: 1; }
  
-/* Stats tab */
+/* ===== STACK TAB ===== */
+.stack-summary {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 0;
+}
+ 
+.stack-stat {
+  flex: 1;
+  text-align: center;
+}
+ 
+.stack-stat + .stack-stat {
+  border-left: 1px solid #333;
+}
+ 
+.stack-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+}
+ 
+.stack-stat-lbl {
+  font-size: 0.65rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+ 
+.stack-overall-bar {
+  height: 6px;
+  background: #333;
+  border-radius: 100px;
+  overflow: hidden;
+  margin-top: 12px;
+  grid-column: 1/-1;
+}
+ 
+.stack-overall-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 100px;
+  transition: width 0.6s ease;
+}
+ 
+/* Grupo de tecnologías */
+.stack-group {
+  margin-bottom: 14px;
+}
+ 
+.stack-group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+ 
+.stack-group-icon {
+  font-size: 1rem;
+  width: 28px;
+  text-align: center;
+}
+ 
+.stack-group-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex: 1;
+}
+ 
+.stack-group-prog {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+ 
+.stack-group-chevron {
+  font-size: 0.8rem;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+ 
+.stack-group.open .stack-group-chevron {
+  transform: rotate(180deg);
+}
+ 
+.stack-group-items {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+ 
+.stack-group.open .stack-group-items {
+  display: flex;
+}
+ 
+/* Tarjeta de tecnología */
+.stack-item {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+ 
+.stack-item:active { transform: scale(0.99); }
+ 
+.stack-item.estado-done {
+  border-color: var(--stack-done);
+  background: var(--stack-done-light);
+}
+ 
+.stack-item.estado-wip {
+  border-color: var(--stack-wip);
+  background: var(--stack-wip-light);
+}
+ 
+.stack-item.estado-todo {
+  opacity: 0.75;
+}
+ 
+.stack-item-icon {
+  font-size: 1.3rem;
+  width: 32px;
+  text-align: center;
+  flex-shrink: 0;
+}
+ 
+.stack-item-body { flex: 1; min-width: 0; }
+ 
+.stack-item-name {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+ 
+.stack-item-desc {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+ 
+.stack-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+ 
+.stack-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+ 
+.badge-done { background: var(--stack-done-light); color: var(--stack-done); }
+.badge-wip  { background: var(--stack-wip-light);  color: var(--stack-wip); }
+.badge-todo { background: var(--stack-todo-light); color: var(--stack-todo); }
+ 
+.stack-item-pct {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+ 
+/* Mini barra de progreso dentro de item */
+.stack-mini-bar {
+  width: 48px;
+  height: 3px;
+  background: var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+ 
+.stack-mini-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.4s;
+}
+ 
+.fill-done { background: var(--stack-done); }
+.fill-wip  { background: var(--stack-wip); }
+.fill-todo { background: var(--border); }
+ 
+/* Modal de estado de stack */
+.stack-modal-states {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+ 
+.state-option {
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: border-color 0.15s, background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+ 
+.state-option.selected {
+  border-color: var(--ink);
+  background: var(--card);
+}
+ 
+.state-option-icon { font-size: 1.1rem; }
+ 
+.state-option-body { flex: 1; }
+.state-option-title { font-weight: 700; font-size: 0.88rem; }
+.state-option-sub { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+ 
+/* Slider de progreso */
+.pct-slider {
+  width: 100%;
+  margin-top: 6px;
+  accent-color: var(--ink);
+}
+ 
+/* Stats */
 .stats-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -475,11 +648,7 @@ body {
   margin-bottom: 10px;
 }
  
-.heatmap-grid {
-  display: flex;
-  gap: 6px;
-  margin-top: 10px;
-}
+.heatmap-grid { display: flex; gap: 6px; margin-top: 10px; }
  
 .heat-day {
   flex: 1;
@@ -489,18 +658,13 @@ body {
   gap: 5px;
 }
  
-.heat-label {
-  font-size: 0.62rem;
-  color: var(--muted);
-  text-transform: uppercase;
-}
+.heat-label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; }
  
 .heat-box {
   width: 100%;
   aspect-ratio: 1;
   border-radius: 6px;
   background: var(--surface);
-  cursor: pointer;
   transition: all 0.2s;
 }
  
@@ -509,7 +673,7 @@ body {
 .heat-box.l3 { background: var(--fijo); }
 .heat-box.today { outline: 2.5px solid var(--ink); outline-offset: 2px; }
  
-/* Floating add */
+/* Fab */
 .fab {
   position: fixed;
   bottom: 20px;
@@ -529,18 +693,7 @@ body {
   z-index: 40;
   transition: transform 0.2s;
 }
- 
 .fab:active { transform: scale(0.92); }
- 
-/* Empty state */
-.empty {
-  text-align: center;
-  padding: 40px 20px;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
- 
-.empty-icon { font-size: 2rem; margin-bottom: 8px; }
  
 /* Modal */
 .modal-overlay {
@@ -551,7 +704,6 @@ body {
   display: none;
   align-items: flex-end;
 }
- 
 .modal-overlay.open { display: flex; }
  
 .modal {
@@ -606,15 +758,35 @@ body {
   font-weight: 700;
   cursor: pointer;
 }
+ 
+.add-btn {
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+ 
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.empty-icon { font-size: 2rem; margin-bottom: 8px; }
 </style>
 </head>
 <body>
  
 <div class="header">
   <div class="header-top">
-    <div>
-      <div class="app-name">MI DÍA<span>.</span></div>
-    </div>
+    <div class="app-name">MI DÍA<span>.</span></div>
     <div class="date-display" id="headerDate"></div>
   </div>
   <div class="day-progress">
@@ -624,10 +796,11 @@ body {
 </div>
  
 <div class="tabs">
-  <button class="tab active" onclick="switchTab('hoy', this)">HOY</button>
-  <button class="tab" onclick="switchTab('proyectos', this)">PROYECTOS</button>
-  <button class="tab" onclick="switchTab('semana', this)">SEMANA</button>
-  <button class="tab" onclick="switchTab('stats', this)">STATS</button>
+  <button class="tab active" onclick="switchTab('hoy',this)">HOY</button>
+  <button class="tab" onclick="switchTab('proyectos',this)">PROYECTOS</button>
+  <button class="tab" onclick="switchTab('stack',this)">STACK</button>
+  <button class="tab" onclick="switchTab('semana',this)">SEMANA</button>
+  <button class="tab" onclick="switchTab('stats',this)">STATS</button>
 </div>
  
 <div class="content">
@@ -680,6 +853,34 @@ body {
     </div>
   </div>
  
+  <!-- STACK -->
+  <div id="tab-stack" style="display:none">
+    <div class="stack-summary" id="stack-summary">
+      <div class="stack-stat">
+        <div class="stack-stat-num" id="st-done">0</div>
+        <div class="stack-stat-lbl">Dominados</div>
+      </div>
+      <div class="stack-stat">
+        <div class="stack-stat-num" id="st-wip">0</div>
+        <div class="stack-stat-lbl">En curso</div>
+      </div>
+      <div class="stack-stat">
+        <div class="stack-stat-num" id="st-todo">0</div>
+        <div class="stack-stat-lbl">Pendientes</div>
+      </div>
+    </div>
+    <div style="background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);margin-bottom:6px;">
+        <span style="font-family:'Syne',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Progreso total</span>
+        <span id="st-pct">0%</span>
+      </div>
+      <div style="height:8px;background:var(--surface);border-radius:100px;overflow:hidden;">
+        <div id="st-bar" style="height:100%;background:var(--accent);border-radius:100px;transition:width 0.6s ease;width:0%"></div>
+      </div>
+    </div>
+    <div id="stack-groups"></div>
+  </div>
+ 
   <!-- SEMANA -->
   <div id="tab-semana" style="display:none">
     <div class="section-label">Planea tu semana</div>
@@ -717,8 +918,8 @@ body {
  
 </div>
  
-<!-- FAB -->
-<button class="fab" onclick="openModal()">+</button>
+<!-- FAB (visible solo en HOY) -->
+<button class="fab" id="fab" onclick="openModal()">+</button>
  
 <!-- Modal nueva tarea -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
@@ -758,25 +959,155 @@ body {
   </div>
 </div>
  
+<!-- Modal stack item -->
+<div class="modal-overlay" id="stackModalOverlay" onclick="closeStackModalOutside(event)">
+  <div class="modal" id="stackModal">
+    <div class="modal-title" id="stackModalTitle">Python 3.11+</div>
+    <div class="form-field">
+      <label class="form-label">Estado</label>
+      <div class="stack-modal-states" id="stackModalStates">
+        <div class="state-option" data-estado="todo" onclick="selectEstado('todo')">
+          <span class="state-option-icon">⭕</span>
+          <div class="state-option-body">
+            <div class="state-option-title">Pendiente</div>
+            <div class="state-option-sub">Aún no empiezo</div>
+          </div>
+        </div>
+        <div class="state-option" data-estado="wip" onclick="selectEstado('wip')">
+          <span class="state-option-icon">🔵</span>
+          <div class="state-option-body">
+            <div class="state-option-title">En curso</div>
+            <div class="state-option-sub">Estoy aprendiendo</div>
+          </div>
+        </div>
+        <div class="state-option" data-estado="done" onclick="selectEstado('done')">
+          <span class="state-option-icon">✅</span>
+          <div class="state-option-body">
+            <div class="state-option-title">Dominado</div>
+            <div class="state-option-sub">Lo uso con soltura</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-field" id="sliderField">
+      <label class="form-label">Progreso — <span id="sliderVal">0</span>%</label>
+      <input type="range" class="pct-slider" id="stackPctSlider" min="0" max="100" value="0">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeStackModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveStackItem()">Guardar</button>
+    </div>
+  </div>
+</div>
+ 
 <script>
-// ── State ──────────────────────────────────────────────
-let state = JSON.parse(localStorage.getItem('midia_v2') || 'null') || {
+// ── STACK DATA ─────────────────────────────────────────
+const STACK_GROUPS = [
+  {
+    id: 'so', icon: '🐧', name: 'Sistema operativo',
+    items: [
+      { id: 'ubuntu', icon: '🟠', name: 'Ubuntu 22.04 LTS', desc: 'Base del entorno de desarrollo' },
+      { id: 'wsl2',   icon: '🪟', name: 'WSL2 → Dual boot',  desc: 'Transición Windows a Linux' },
+    ]
+  },
+  {
+    id: 'lang', icon: '🐍', name: 'Lenguaje',
+    items: [
+      { id: 'python', icon: '🐍', name: 'Python 3.11+', desc: 'Lenguaje principal del stack' },
+    ]
+  },
+  {
+    id: 'backend', icon: '⚡', name: 'Backend',
+    items: [
+      { id: 'fastapi',  icon: '⚡', name: 'FastAPI',  desc: 'Framework web async moderno' },
+      { id: 'uvicorn',  icon: '🦄', name: 'Uvicorn',  desc: 'Servidor ASGI para FastAPI' },
+    ]
+  },
+  {
+    id: 'db', icon: '🗄️', name: 'Base de datos',
+    items: [
+      { id: 'postgres',   icon: '🐘', name: 'PostgreSQL 15+',    desc: 'Base de datos relacional' },
+      { id: 'sqlalchemy', icon: '🔗', name: 'SQLAlchemy 2.0',    desc: 'ORM para mapeo objeto-relacional' },
+      { id: 'alembic',    icon: '🔄', name: 'Alembic',           desc: 'Migraciones de base de datos' },
+    ]
+  },
+  {
+    id: 'tools', icon: '🛠️', name: 'Herramientas',
+    items: [
+      { id: 'poetry', icon: '📦', name: 'Poetry',  desc: 'Gestión de dependencias y entornos' },
+      { id: 'cursor', icon: '🖱️', name: 'Cursor',  desc: 'Editor con IA integrada' },
+      { id: 'pytest', icon: '🧪', name: 'pytest + coverage', desc: 'Testing y cobertura de código' },
+    ]
+  },
+  {
+    id: 'vcs', icon: '🌿', name: 'Control de versiones',
+    items: [
+      { id: 'git',     icon: '🌿', name: 'Git',            desc: 'Control de versiones local' },
+      { id: 'github',  icon: '🐙', name: 'GitHub',         desc: 'Repositorios remotos' },
+      { id: 'actions', icon: '🤖', name: 'GitHub Actions', desc: 'CI/CD automatizado' },
+    ]
+  },
+  {
+    id: 'infra', icon: '🐳', name: 'Infraestructura',
+    items: [
+      { id: 'docker',  icon: '🐳', name: 'Docker',         desc: 'Containerización de servicios' },
+      { id: 'compose', icon: '🧩', name: 'Docker Compose', desc: 'Orquestación local multi-contenedor' },
+    ]
+  },
+  {
+    id: 'ai', icon: '🧠', name: 'IA asistente',
+    items: [
+      { id: 'cursor-ai', icon: '🖱️', name: 'Cursor AI',   desc: 'Autocomplete y refactor inteligente' },
+      { id: 'claude',    icon: '🤖', name: 'Claude Pro',   desc: 'Diseño de arquitectura y decisiones' },
+    ]
+  },
+  {
+    id: 'monitoring', icon: '📡', name: 'Monitoreo',
+    items: [
+      { id: 'loguru', icon: '📋', name: 'loguru', desc: 'Logging estructurado y legible' },
+      { id: 'sentry', icon: '🚨', name: 'Sentry', desc: 'Errores en producción en tiempo real' },
+    ]
+  },
+  {
+    id: 'deploy', icon: '🚀', name: 'Deployment',
+    items: [
+      { id: 'render', icon: '🟣', name: 'Render',       desc: 'Deploy automático desde GitHub' },
+      { id: 'railway',icon: '🚂', name: 'Railway',      desc: 'Alternativa sencilla con DB incluida' },
+      { id: 'do',     icon: '💧', name: 'DigitalOcean', desc: 'VPS para más control en producción' },
+    ]
+  },
+];
+ 
+// ── STATE ──────────────────────────────────────────────
+let state = JSON.parse(localStorage.getItem('midia_v3') || 'null') || {
   tasks: [],
   projects: [],
+  stackProgress: {},  // { itemId: { estado: 'todo'|'wip'|'done', pct: 0-100 } }
   weekDone: [],
   racha: 0,
   lastActiveDate: null
 };
  
-const TODAY = new Date().toDateString();
+// Migrar desde v2 si existe
+const oldState = JSON.parse(localStorage.getItem('midia_v2') || 'null');
+if (oldState && state.tasks.length === 0) {
+  state.tasks = oldState.tasks || [];
+  state.projects = oldState.projects || [];
+  state.weekDone = oldState.weekDone || [];
+  state.racha = oldState.racha || 0;
+  state.lastActiveDate = oldState.lastActiveDate || null;
+}
  
-// Default tasks si es primera vez
+const TODAY = new Date().toDateString();
+const now = new Date();
+ 
+// Default tasks
 if (state.tasks.length === 0) {
   state.tasks = [
-    { id: uid(), title: 'Trabajo fijo — turno mañana', type: 'fijo', time: '08:00', priority: 'alta', done: false, date: TODAY },
-    { id: uid(), title: 'Revisar mensajes de clientes', type: 'freelance', time: '12:00', priority: 'alta', done: false, date: TODAY },
-    { id: uid(), title: 'Parque — dominadas + ejercicio', type: 'habito', time: '17:00', priority: 'media', done: false, date: TODAY },
-    { id: uid(), title: 'Estudiar / aprender algo nuevo', type: 'habito', time: '20:00', priority: 'media', done: false, date: TODAY },
+    { id: uid(), title: 'Trabajo fijo — turno mañana',    type: 'fijo',      time: '08:00', priority: 'alta',  done: false, date: TODAY },
+    { id: uid(), title: 'Revisar mensajes de clientes',   type: 'freelance', time: '12:00', priority: 'alta',  done: false, date: TODAY },
+    { id: uid(), title: 'Parque — dominadas + ejercicio', type: 'habito',    time: '17:00', priority: 'media', done: false, date: TODAY },
+    { id: uid(), title: 'Estudiar Python / FastAPI',      type: 'habito',    time: '20:00', priority: 'media', done: false, date: TODAY },
   ];
 }
  
@@ -786,31 +1117,39 @@ if (state.projects.length === 0) {
   ];
 }
  
-function uid() { return Math.random().toString(36).slice(2, 9); }
-function save() { localStorage.setItem('midia_v2', JSON.stringify(state)); }
+// Default stack: todo en "todo" con pct 0
+STACK_GROUPS.forEach(g => g.items.forEach(item => {
+  if (!state.stackProgress[item.id]) {
+    state.stackProgress[item.id] = { estado: 'todo', pct: 0 };
+  }
+}));
  
-// ── Fecha ──────────────────────────────────────────────
-const now = new Date();
+function uid() { return Math.random().toString(36).slice(2, 9); }
+function save() { localStorage.setItem('midia_v3', JSON.stringify(state)); }
+ 
+// ── FECHA ──────────────────────────────────────────────
 document.getElementById('headerDate').innerHTML =
   now.toLocaleDateString('es-CO', { weekday: 'long' }).toUpperCase() + '<br>' +
   now.toLocaleDateString('es-CO', { day: 'numeric', month: 'short' }).toUpperCase();
  
-// ── Tabs ──────────────────────────────────────────────
+// ── TABS ───────────────────────────────────────────────
 function switchTab(tab, el) {
   document.querySelectorAll('[id^="tab-"]').forEach(t => t.style.display = 'none');
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('tab-' + tab).style.display = 'block';
   el.classList.add('active');
-  if (tab === 'stats') renderStats();
+  document.getElementById('fab').style.display = tab === 'hoy' ? 'flex' : 'none';
+  if (tab === 'stats')  renderStats();
   if (tab === 'semana') renderWeek();
+  if (tab === 'stack')  renderStack();
 }
  
-// ── Tasks ──────────────────────────────────────────────
+// ── TASKS ──────────────────────────────────────────────
 const TYPES = {
-  fijo: { label: 'Trabajo fijo', tag: 'tag-fijo', title: '💼 TRABAJO FIJO' },
-  freelance: { label: 'Freelance', tag: 'tag-freelance', title: '🚀 FREELANCE' },
-  habito: { label: 'Hábito', tag: 'tag-habito', title: '⚡ HÁBITOS' },
-  personal: { label: 'Personal', tag: 'tag-personal', title: '🙂 PERSONAL' },
+  fijo:      { label: 'Trabajo fijo', tag: 'tag-fijo',      title: '💼 TRABAJO FIJO' },
+  freelance: { label: 'Freelance',    tag: 'tag-freelance',  title: '🚀 FREELANCE' },
+  habito:    { label: 'Hábito',       tag: 'tag-habito',     title: '⚡ HÁBITOS' },
+  personal:  { label: 'Personal',     tag: 'tag-personal',   title: '🙂 PERSONAL' },
 };
  
 function todayTasks() {
@@ -819,11 +1158,10 @@ function todayTasks() {
  
 function renderTasks() {
   const tasks = todayTasks();
-  const types = ['fijo', 'freelance', 'habito', 'personal'];
-  types.forEach(type => {
+  ['fijo','freelance','habito','personal'].forEach(type => {
     const el = document.getElementById('tasks-' + type);
-    const filtered = tasks.filter(t => t.type === type).sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
-    if (filtered.length === 0) { el.innerHTML = ''; return; }
+    const filtered = tasks.filter(t => t.type === type).sort((a,b) => (a.time||'99:99').localeCompare(b.time||'99:99'));
+    if (!filtered.length) { el.innerHTML = ''; return; }
     el.innerHTML = `<div class="section-label">${TYPES[type].title}</div>` +
       filtered.map(t => `
         <div class="task-card ${t.done ? 'done' : ''}" onclick="toggleTask('${t.id}')">
@@ -836,26 +1174,21 @@ function renderTasks() {
               <span class="task-tag ${TYPES[t.type].tag}">${TYPES[t.type].label}</span>
             </div>
           </div>
-          <button onclick="event.stopPropagation();deleteTask('${t.id}')" style="background:none;border:none;color:#ccc;font-size:1rem;cursor:pointer;padding:0 0 0 4px;">×</button>
+          <button onclick="event.stopPropagation();deleteTask('${t.id}')" style="background:none;border:none;color:#ccc;font-size:1rem;cursor:pointer;padding:0 0 0 4px">×</button>
         </div>
       `).join('');
   });
  
-  // progress
   const total = tasks.length;
-  const done = tasks.filter(t => t.done).length;
-  const pct = total ? Math.round(done / total * 100) : 0;
+  const done  = tasks.filter(t => t.done).length;
+  const pct   = total ? Math.round(done / total * 100) : 0;
   document.getElementById('mainProg').style.width = pct + '%';
   document.getElementById('progLabel').textContent = `${done} / ${total}`;
  
-  // racha
   if (done === total && total > 0 && !state.weekDone.includes(TODAY)) {
     state.weekDone.push(TODAY);
-    if (state.lastActiveDate) {
-      const last = new Date(state.lastActiveDate);
-      const diff = (now - last) / 86400000;
-      state.racha = diff <= 1.5 ? state.racha + 1 : 1;
-    } else { state.racha = 1; }
+    const last = state.lastActiveDate ? new Date(state.lastActiveDate) : null;
+    state.racha = last && (now - last) / 86400000 <= 1.5 ? state.racha + 1 : 1;
     state.lastActiveDate = TODAY;
     save();
   }
@@ -875,22 +1208,20 @@ function addTask() {
   const title = document.getElementById('tTitle').value.trim();
   if (!title) return;
   state.tasks.push({
-    id: uid(),
-    title,
-    type: document.getElementById('tType').value,
-    time: document.getElementById('tTime').value,
+    id: uid(), title,
+    type:     document.getElementById('tType').value,
+    time:     document.getElementById('tTime').value,
     priority: document.getElementById('tPriority').value,
-    done: false,
-    date: TODAY,
+    done: false, date: TODAY,
   });
   save(); renderTasks(); closeModal();
   document.getElementById('tTitle').value = '';
 }
  
-// ── Projects ──────────────────────────────────────────
+// ── PROJECTS ───────────────────────────────────────────
 function renderProjects() {
   const el = document.getElementById('projects-list');
-  if (state.projects.length === 0) {
+  if (!state.projects.length) {
     el.innerHTML = '<div class="empty"><div class="empty-icon">📁</div>Sin proyectos aún</div>';
     return;
   }
@@ -903,15 +1234,15 @@ function renderProjects() {
         </div>
         <span class="project-status status-${p.estado}">${p.estado}</span>
       </div>
-      <div class="project-progress">
+      <div>
         <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted)">
           <span>Progreso</span><span>${p.progreso}%</span>
         </div>
         <div class="proj-prog-bar"><div class="proj-prog-fill" style="width:${p.progreso}%"></div></div>
       </div>
-      <div class="project-meta">
-        <span>$ ${Number(p.valor || 0).toLocaleString('es-CO')} COP</span>
-        <span>${p.estado === 'activo' ? '🟢 En curso' : p.estado === 'pendiente' ? '🟡 Pendiente' : '⏸ Pausado'}</span>
+      <div class="project-meta" style="margin-top:8px">
+        <span>$ ${Number(p.valor||0).toLocaleString('es-CO')} COP</span>
+        <span>${p.estado==='activo'?'🟢 En curso':p.estado==='pendiente'?'🟡 Pendiente':'⏸ Pausado'}</span>
       </div>
       <div class="project-actions">
         <button class="proj-btn" onclick="updateProgress('${p.id}')">% Progreso</button>
@@ -922,19 +1253,16 @@ function renderProjects() {
   `).join('');
 }
  
-function toggleProjForm() {
-  document.getElementById('projForm').classList.toggle('open');
-}
+function toggleProjForm() { document.getElementById('projForm').classList.toggle('open'); }
  
 function addProject() {
   const nombre = document.getElementById('pNombre').value.trim();
   if (!nombre) return;
   state.projects.push({
-    id: uid(),
-    nombre,
-    cliente: document.getElementById('pCliente').value.trim(),
-    valor: document.getElementById('pValor').value || 0,
-    estado: document.getElementById('pEstado').value,
+    id: uid(), nombre,
+    cliente:  document.getElementById('pCliente').value.trim(),
+    valor:    document.getElementById('pValor').value || 0,
+    estado:   document.getElementById('pEstado').value,
     progreso: parseInt(document.getElementById('pProg').value) || 0,
   });
   save(); renderProjects(); toggleProjForm();
@@ -945,14 +1273,13 @@ function updateProgress(id) {
   const p = state.projects.find(p => p.id === id);
   if (!p) return;
   const val = prompt(`Progreso actual: ${p.progreso}%\nNuevo valor (0-100):`, p.progreso);
-  if (val !== null) { p.progreso = Math.min(100, Math.max(0, parseInt(val) || 0)); save(); renderProjects(); }
+  if (val !== null) { p.progreso = Math.min(100, Math.max(0, parseInt(val)||0)); save(); renderProjects(); }
 }
  
 function cycleStatus(id) {
   const p = state.projects.find(p => p.id === id);
-  const estados = ['pendiente', 'activo', 'pausado'];
-  const i = estados.indexOf(p.estado);
-  p.estado = estados[(i + 1) % estados.length];
+  const estados = ['pendiente','activo','pausado'];
+  p.estado = estados[(estados.indexOf(p.estado) + 1) % estados.length];
   save(); renderProjects();
 }
  
@@ -963,33 +1290,169 @@ function deleteProject(id) {
   }
 }
  
-// ── Week ──────────────────────────────────────────────
+// ── STACK ──────────────────────────────────────────────
+let stackItemEditing = null;
+ 
+function renderStack() {
+  // Calcular totales
+  const allItems = STACK_GROUPS.flatMap(g => g.items);
+  const total = allItems.length;
+  const doneCount = allItems.filter(i => state.stackProgress[i.id]?.estado === 'done').length;
+  const wipCount  = allItems.filter(i => state.stackProgress[i.id]?.estado === 'wip').length;
+  const todoCount = allItems.filter(i => state.stackProgress[i.id]?.estado === 'todo').length;
+ 
+  // Progreso ponderado: done=100%, wip=pct/2 promedio, todo=0
+  const totalPct = allItems.reduce((sum, i) => {
+    const sp = state.stackProgress[i.id] || { estado: 'todo', pct: 0 };
+    return sum + (sp.estado === 'done' ? 100 : sp.estado === 'wip' ? sp.pct : 0);
+  }, 0);
+  const avgPct = total ? Math.round(totalPct / total) : 0;
+ 
+  document.getElementById('st-done').textContent = doneCount;
+  document.getElementById('st-wip').textContent  = wipCount;
+  document.getElementById('st-todo').textContent = todoCount;
+  document.getElementById('st-pct').textContent  = avgPct + '%';
+  document.getElementById('st-bar').style.width  = avgPct + '%';
+ 
+  // Grupos
+  const container = document.getElementById('stack-groups');
+  container.innerHTML = STACK_GROUPS.map(g => {
+    const gItems  = g.items;
+    const gDone   = gItems.filter(i => state.stackProgress[i.id]?.estado === 'done').length;
+    const gWip    = gItems.filter(i => state.stackProgress[i.id]?.estado === 'wip').length;
+    const allDone = gDone === gItems.length;
+ 
+    return `
+      <div class="stack-group ${allDone ? 'open' : ''}" id="sg-${g.id}">
+        <div class="stack-group-header" onclick="toggleGroup('${g.id}')">
+          <span class="stack-group-icon">${g.icon}</span>
+          <span class="stack-group-name">${g.name}</span>
+          <span class="stack-group-prog">${gDone}/${gItems.length}${gWip ? ' · '+gWip+' en curso' : ''}</span>
+          <span class="stack-group-chevron">▾</span>
+        </div>
+        <div class="stack-group-items">
+          ${gItems.map(item => {
+            const sp = state.stackProgress[item.id] || { estado: 'todo', pct: 0 };
+            const badgeClass = sp.estado === 'done' ? 'badge-done' : sp.estado === 'wip' ? 'badge-wip' : 'badge-todo';
+            const badgeText  = sp.estado === 'done' ? 'Dominado' : sp.estado === 'wip' ? 'En curso' : 'Pendiente';
+            const fillClass  = sp.estado === 'done' ? 'fill-done' : sp.estado === 'wip' ? 'fill-wip' : 'fill-todo';
+            const pct = sp.estado === 'done' ? 100 : sp.pct;
+ 
+            return `
+              <div class="stack-item estado-${sp.estado}" onclick="openStackModal('${item.id}')">
+                <div class="stack-item-icon">${item.icon}</div>
+                <div class="stack-item-body">
+                  <div class="stack-item-name">${item.name}</div>
+                  <div class="stack-item-desc">${item.desc}</div>
+                </div>
+                <div class="stack-item-right">
+                  <span class="stack-badge ${badgeClass}">${badgeText}</span>
+                  <div class="stack-mini-bar">
+                    <div class="stack-mini-fill ${fillClass}" style="width:${pct}%"></div>
+                  </div>
+                  <span class="stack-item-pct">${pct}%</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+ 
+function toggleGroup(id) {
+  document.getElementById('sg-' + id).classList.toggle('open');
+}
+ 
+// Modal de stack
+function openStackModal(itemId) {
+  const allItems = STACK_GROUPS.flatMap(g => g.items);
+  const item = allItems.find(i => i.id === itemId);
+  if (!item) return;
+ 
+  stackItemEditing = itemId;
+  const sp = state.stackProgress[itemId] || { estado: 'todo', pct: 0 };
+ 
+  document.getElementById('stackModalTitle').textContent = item.icon + ' ' + item.name;
+  selectEstado(sp.estado, false);
+ 
+  const slider = document.getElementById('stackPctSlider');
+  slider.value = sp.pct;
+  document.getElementById('sliderVal').textContent = sp.pct;
+ 
+  document.getElementById('stackModalOverlay').classList.add('open');
+}
+ 
+let _pendingEstado = 'todo';
+ 
+function selectEstado(estado, updateSlider = true) {
+  _pendingEstado = estado;
+  document.querySelectorAll('.state-option').forEach(el => {
+    el.classList.toggle('selected', el.dataset.estado === estado);
+  });
+  // Mostrar/ocultar slider
+  const sliderField = document.getElementById('sliderField');
+  sliderField.style.display = estado === 'wip' ? 'block' : 'none';
+ 
+  if (estado === 'done' && updateSlider) {
+    document.getElementById('stackPctSlider').value = 100;
+    document.getElementById('sliderVal').textContent = 100;
+  } else if (estado === 'todo' && updateSlider) {
+    document.getElementById('stackPctSlider').value = 0;
+    document.getElementById('sliderVal').textContent = 0;
+  }
+}
+ 
+document.getElementById('stackPctSlider').addEventListener('input', function() {
+  document.getElementById('sliderVal').textContent = this.value;
+});
+ 
+function saveStackItem() {
+  if (!stackItemEditing) return;
+  const pct = parseInt(document.getElementById('stackPctSlider').value) || 0;
+  state.stackProgress[stackItemEditing] = {
+    estado: _pendingEstado,
+    pct: _pendingEstado === 'done' ? 100 : _pendingEstado === 'todo' ? 0 : pct,
+  };
+  save();
+  closeStackModal();
+  renderStack();
+}
+ 
+function closeStackModal() {
+  document.getElementById('stackModalOverlay').classList.remove('open');
+  stackItemEditing = null;
+}
+ 
+function closeStackModalOutside(e) {
+  if (e.target === document.getElementById('stackModalOverlay')) closeStackModal();
+}
+ 
+// ── WEEK ───────────────────────────────────────────────
 function renderWeek() {
   const days = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
   const todayIdx = now.getDay() === 0 ? 6 : now.getDay() - 1;
-  const el = document.getElementById('week-view');
- 
-  el.innerHTML = days.map((d, i) => {
+  document.getElementById('week-view').innerHTML = days.map((d, i) => {
     const date = new Date(now);
     date.setDate(now.getDate() - todayIdx + i);
-    const dateStr = date.toDateString();
+    const dateStr  = date.toDateString();
     const dayTasks = state.tasks.filter(t => t.date === dateStr);
-    const done = dayTasks.filter(t => t.done).length;
-    const isToday = i === todayIdx;
- 
+    const done     = dayTasks.filter(t => t.done).length;
+    const isToday  = i === todayIdx;
     return `
-      <div style="background:var(--card);border:1.5px solid ${isToday ? 'var(--ink)' : 'var(--border)'};border-radius:12px;padding:13px;margin-bottom:8px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:${dayTasks.length ? 8 : 0}px">
+      <div style="background:var(--card);border:1.5px solid ${isToday?'var(--ink)':'var(--border)'};border-radius:12px;padding:13px;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:${dayTasks.length?8:0}px">
           <div>
             <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem">${d}</span>
             <span style="font-size:0.72rem;color:var(--muted);margin-left:6px">${date.getDate()}/${date.getMonth()+1}</span>
-            ${isToday ? '<span style="font-size:0.65rem;background:var(--ink);color:var(--bg);padding:2px 7px;border-radius:100px;margin-left:6px;font-weight:700">HOY</span>' : ''}
+            ${isToday?'<span style="font-size:0.65rem;background:var(--ink);color:var(--bg);padding:2px 7px;border-radius:100px;margin-left:6px;font-weight:700">HOY</span>':''}
           </div>
-          <span style="font-size:0.75rem;color:var(--muted)">${dayTasks.length ? `${done}/${dayTasks.length}` : 'Libre'}</span>
+          <span style="font-size:0.75rem;color:var(--muted)">${dayTasks.length?`${done}/${dayTasks.length}`:'Libre'}</span>
         </div>
-        ${dayTasks.map(t => `
+        ${dayTasks.map(t=>`
           <div style="font-size:0.78rem;padding:4px 0;border-top:1px solid var(--border);display:flex;gap:6px;align-items:center">
-            <span style="color:${t.done ? 'var(--muted)' : 'var(--ink)'}${t.done ? ';text-decoration:line-through' : ''}">${t.time ? t.time+' — ' : ''}${t.title}</span>
+            <span style="color:${t.done?'var(--muted)':'var(--ink)'}${t.done?';text-decoration:line-through':''}">${t.time?t.time+' — ':''}${t.title}</span>
           </div>
         `).join('')}
       </div>
@@ -997,48 +1460,42 @@ function renderWeek() {
   }).join('');
 }
  
-// ── Stats ──────────────────────────────────────────────
+// ── STATS ──────────────────────────────────────────────
 function renderStats() {
   const tasks = todayTasks();
-  const done = tasks.filter(t => t.done).length;
+  const done  = tasks.filter(t => t.done).length;
   document.getElementById('s-completadas').textContent = done;
-  document.getElementById('s-pendientes').textContent = tasks.length - done;
-  document.getElementById('s-proyectos').textContent = state.projects.length;
-  document.getElementById('s-racha').textContent = state.racha;
+  document.getElementById('s-pendientes').textContent  = tasks.length - done;
+  document.getElementById('s-proyectos').textContent   = state.projects.length;
+  document.getElementById('s-racha').textContent       = state.racha;
  
-  // Heatmap
   const days = ['L','M','X','J','V','S','D'];
   const todayIdx = now.getDay() === 0 ? 6 : now.getDay() - 1;
-  const hm = document.getElementById('heatmap');
-  hm.innerHTML = days.map((d, i) => {
+  document.getElementById('heatmap').innerHTML = days.map((d, i) => {
     const date = new Date(now);
     date.setDate(now.getDate() - todayIdx + i);
-    const dateStr = date.toDateString();
-    const dayTasks = state.tasks.filter(t => t.date === dateStr);
+    const dayTasks = state.tasks.filter(t => t.date === date.toDateString());
     const doneTasks = dayTasks.filter(t => t.done).length;
     const level = doneTasks === 0 ? '' : doneTasks < 2 ? 'l1' : doneTasks < 4 ? 'l2' : 'l3';
-    const isToday = i === todayIdx;
     return `
       <div class="heat-day">
         <div class="heat-label">${d}</div>
-        <div class="heat-box ${level} ${isToday ? 'today' : ''}"></div>
+        <div class="heat-box ${level} ${i===todayIdx?'today':''}"></div>
       </div>
     `;
   }).join('');
  
-  // Breakdown
   const breakdown = document.getElementById('cat-breakdown');
-  const types = ['fijo','freelance','habito','personal'];
-  breakdown.innerHTML = types.map(type => {
-    const typeTasks = tasks.filter(t => t.type === type);
-    const typeDone = typeTasks.filter(t => t.done).length;
-    if (typeTasks.length === 0) return '';
-    const pct = Math.round(typeDone / typeTasks.length * 100);
+  breakdown.innerHTML = ['fijo','freelance','habito','personal'].map(type => {
+    const tt = tasks.filter(t => t.type === type);
+    const td = tt.filter(t => t.done).length;
+    if (!tt.length) return '';
+    const pct = Math.round(td / tt.length * 100);
     return `
       <div style="background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:13px;margin-bottom:8px;">
         <div style="display:flex;justify-content:space-between;margin-bottom:6px">
           <span style="font-weight:600;font-size:0.85rem">${TYPES[type].title}</span>
-          <span style="font-size:0.78rem;color:var(--muted)">${typeDone}/${typeTasks.length}</span>
+          <span style="font-size:0.78rem;color:var(--muted)">${td}/${tt.length}</span>
         </div>
         <div style="height:5px;background:var(--surface);border-radius:100px;overflow:hidden">
           <div style="height:100%;width:${pct}%;background:var(--ink);border-radius:100px;transition:width 0.4s"></div>
@@ -1048,14 +1505,15 @@ function renderStats() {
   }).join('');
 }
  
-// ── Modal ──────────────────────────────────────────────
+// ── MODAL TAREA ────────────────────────────────────────
 function openModal() { document.getElementById('modalOverlay').classList.add('open'); }
 function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
-function closeModalOutside(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); }
+function closeModalOutside(e) { if (e.target===document.getElementById('modalOverlay')) closeModal(); }
  
-// ── Init ──────────────────────────────────────────────
+// ── INIT ───────────────────────────────────────────────
 renderTasks();
 renderProjects();
 </script>
 </body>
 </html>
+ 
